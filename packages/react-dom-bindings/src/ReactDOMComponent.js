@@ -1,3 +1,4 @@
+import { isUndefined } from 'shared/utils';
 import { setValueForStyles } from './CSSPropertyOperations';
 import { setValueForProperty } from './DOMPropertyOperations';
 
@@ -10,6 +11,7 @@ function setInitialDOMProperties(tag, props, elemnt, workInProgress) {
       continue;
     }
 
+    // nextProp对应的就是value
     const nextProp = props[propKey];
     if (propKey === STYLE) {
       setValueForStyles(elemnt, nextProp);
@@ -18,6 +20,11 @@ function setInitialDOMProperties(tag, props, elemnt, workInProgress) {
       if (typeof nextProp === 'string' || typeof nextProp === 'number') {
         setTextContext(elemnt, `${nextProp}`);
       }
+    } else if (propKey.startsWith('on')) {
+      if (isUndefined(elemnt.reactEvents)) {
+        elemnt.reactEvents = {};
+      }
+      elemnt.reactEvents[propKey] = nextProp;
     } else if (nextProp !== null) {
       setValueForProperty(elemnt, propKey, nextProp, workInProgress);
     }
