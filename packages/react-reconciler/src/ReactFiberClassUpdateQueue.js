@@ -1,6 +1,8 @@
 import { markUpdateLaneFromFiberToRoot } from './ReactFiberConcurrentUpdates';
 
 const UpdateState = 0;
+export { UpdateState };
+
 export function intializeUpdateQueue(fiber) {
   // 创建一个更新队列
   // updateQueue 本质是一个循环链表，pending属性指向链表的头节点
