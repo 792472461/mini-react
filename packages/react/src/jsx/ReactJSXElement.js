@@ -54,3 +54,8 @@ export function jsxDEV(type, config) {
   }
   return ReactElement(type, key, ref, props);
 }
+
+// 生产环境使用的函数，与 jsxDEV 功能相同但不包含调试信息
+export function jsxs(type, config) {
+  return jsxDEV(type, config);
+}

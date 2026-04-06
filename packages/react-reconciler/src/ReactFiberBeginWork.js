@@ -58,7 +58,16 @@ function updateClassComponent(current, workInProgress) {
 }
 
 function updateFunctionComponent(current, workInProgress) {
-  return null;
+  const { type, pendingProps } = workInProgress;
+  // 函数组件更新时也需要调用 renderWithHooks 来处理 hooks
+  const nextChildren = renderWithHooks(
+    current,
+    workInProgress,
+    type,
+    pendingProps
+  );
+  reconcileChildren(current, workInProgress, nextChildren);
+  return workInProgress.child;
 }
 
 function mountIndeterminateComponent(current, workInProgress) {
@@ -78,6 +87,10 @@ export function beginWork(current, workInProgress) {
     // 在react里，函数组件和类组件都是通过IndeterminateComponent来表示的
     case IndeterminateComponent:
       return mountIndeterminateComponent(current, workInProgress);
+    case FunctionComponent:
+      return updateFunctionComponent(current, workInProgress);
+    case ClassComponent:
+      return updateClassComponent(current, workInProgress);
     case HostComponent:
       return updateHostComponent(current, workInProgress);
     case HostText:

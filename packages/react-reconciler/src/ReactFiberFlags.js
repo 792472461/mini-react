@@ -27,6 +27,7 @@ export const ForceClientRender = /*            */ 0b000000000000000000100000000;
 export const Ref = /*                          */ 0b000000000000000001000000000;
 export const Snapshot = /*                     */ 0b000000000000000010000000000;
 export const Passive = /*                      */ 0b000000000000000100000000000;
+export const LayoutEffect = /*                 */ 0b000000000000001000000000000;
 /* Used by Hydrating:                             0b000000000000001000000000000; */
 
 export const Visibility = /*                   */ 0b000000000000010000000000000;
